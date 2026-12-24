@@ -532,17 +532,32 @@
        ПродажаБилета.Номер, 
        ПродажаБилета.Дата, 
        ПродажаБилета.Проведен, 
+       ПродажаБилета.УдалитьНоменклатура, 
        ПродажаБилета.Клиент, 
+       ПродажаБилета.УдалитьЦена, 
        ПродажаБилета.БаллыКСписанию, 
        ПродажаБилета.СуммаДокумента, 
        ПродажаБилета.Комментарий, 
-       ПродажаБилета.Ответственный,
-       ПродажаБилета.ЭтоЛьготныйПериод
-
+       ПродажаБилета.Ответственный, 
+       ПродажаБилета.ПозицииПродажи.*, 
+       ПродажаБилета.МоментВремени,
+       ПродажаБилета.ЭтоЛьготныйПериод,
+        ВЫБОР
+        КОГДА НаличиеФайлов.ЕстьФайлы ЕСТЬ NULL ТОГДА
+            0
+        КОГДА НаличиеФайлов.ЕстьФайлы ТОГДА
+            1
+        ИНАЧЕ
+            0
+    КОНЕЦ КАК ЕстьФайлы
  ИЗ 
-       Документ.ПродажаБилета
+       Документ.ПродажаБилета 
+        
  КАК 
-       ПродажаБилета</queryText>
+       ПродажаБилета
+       
+       ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.НаличиеФайлов КАК НаличиеФайлов
+        ПО ПродажаБилета.Ссылка = НаличиеФайлов.ОбъектСФайлами</queryText>
       <mainTable>Document.ПродажаБилета</mainTable>
       <dynamicDataRead>true</dynamicDataRead>
       <autoFillAvailableFields>true</autoFillAvailableFields>
@@ -604,6 +619,34 @@
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ПозицииПродажи</dataPath>
         <field>ПозицииПродажи</field>
+      </fields>
+      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
+        <dataPath>ПозицииПродажи.Ссылка</dataPath>
+        <field>ПозицииПродажи.Ссылка</field>
+      </fields>
+      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
+        <dataPath>ПозицииПродажи.НомерСтроки</dataPath>
+        <field>ПозицииПродажи.НомерСтроки</field>
+      </fields>
+      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
+        <dataPath>ПозицииПродажи.Номенклатура</dataPath>
+        <field>ПозицииПродажи.Номенклатура</field>
+      </fields>
+      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
+        <dataPath>ПозицииПродажи.Цена</dataPath>
+        <field>ПозицииПродажи.Цена</field>
+      </fields>
+      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
+        <dataPath>ПозицииПродажи.Количество</dataPath>
+        <field>ПозицииПродажи.Количество</field>
+      </fields>
+      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
+        <dataPath>ПозицииПродажи.Сумма</dataPath>
+        <field>ПозицииПродажи.Сумма</field>
+      </fields>
+      <fields xsi:type="schema:DataCompositionSchemaDataSetField">
+        <dataPath>МоментВремени</dataPath>
+        <field>МоментВремени</field>
       </fields>
       <fields xsi:type="schema:DataCompositionSchemaDataSetField">
         <dataPath>ЕстьФайлы</dataPath>
